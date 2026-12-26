@@ -1,0 +1,8 @@
+{
+  "name": "OndeClair SDR",
+  "description": "Récepteur et décodeur radio RTL-SDR simple et intuitif pour signaux HF, VHF et UHF.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
