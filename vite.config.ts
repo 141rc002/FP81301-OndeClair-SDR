@@ -1,9 +1,10 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  plugins: [react()],
-  base: process.env.VITE_BASE_PATH || './',
+  plugins: [react(), tailwindcss()],
+  base: '/FP81301-OndeClair-SDR/',
   worker: {
     format: 'es',
   },
