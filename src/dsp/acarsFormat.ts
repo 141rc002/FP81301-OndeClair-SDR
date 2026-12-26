@@ -608,6 +608,27 @@ export function formatAcarsReadable(msg: AcarsMessage): AcarsReadable {
     };
   }
 
+  // Link advisory / radio media status (SA)
+  if (rawLabel === 'SA') {
+    const cleaned = text.replace(/^\[[A-Z0-9]{4}\]\s*/, '');
+    return {
+      labelDisplay,
+      labelName,
+      tag: 'LIEN',
+      summary: cleaned ? `État média radio : ${cleaned}` : 'État média radio (trame courte)',
+    };
+  }
+
+  // Grid forecast bulletins (GFSR / label 4T)
+  if (/\bGFSR\b/i.test(text) || rawLabel === '4T') {
+    const cleaned = text.replace(/^\[[A-Z0-9]{4}\]\s*/, '');
+    return {
+      labelDisplay,
+      labelName,
+      tag: 'MÉTÉO',
+      summary: `Prévision météo grille (GFSR) : ${cleaned}`,
+    };
+  }
   return {
     labelDisplay,
     labelName,
